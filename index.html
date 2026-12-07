@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Staulab — Yazılım, uygulama, reklam ve medya</title>
 <meta name="description" content="Staulab; web yazılım, mobil uygulama geliştirme, dijital reklam ve medya yönetimini tek ekipte toplar.">
-<meta name="theme-color" content="#060914">
+<meta name="theme-color" content="#181818">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..900&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
 <header class="nav-wrap">
   <nav class="nav glass" aria-label="Ana menü">
     <a href="#top" class="logo" aria-label="Staulab ana sayfa">
-      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE7FF"/><stop offset="1" stop-color="#C3B5FF"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="none" stroke="url(#lgL)" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="url(#lgL)" stroke-width="1.4" opacity=".7"/><circle cx="23" cy="9.5" r="2.4" fill="#EAF0FF"/></svg>
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B497E0"/><stop offset="1" stop-color="#A5A4A4"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="none" stroke="url(#lgL)" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="url(#lgL)" stroke-width="1.4" opacity=".7"/><circle cx="23" cy="9.5" r="2.4" fill="#F2F2F2"/></svg>
       <span>staulab</span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -44,16 +44,17 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero">
-    <canvas id="globe" aria-label="Fareyle döndürülebilen noktalı dünya animasyonu" role="img"></canvas>
+    <canvas id="map" aria-label="İmleci takip eden nokta matrisli dünya haritası" role="img"></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-inner">
       <p class="hero-kicker glass"><span class="dot"></span> Ankara'dan dünyaya dijital ürünler</p>
-      <h1 class="hero-title">Fikri ürüne,<br>ürünü markaya<br>dönüştürüyoruz.</h1>
+      <h1 class="hero-title">Fikri ürüne,<br>ürünü markaya<br><span class="decrypt" data-text="dönüştürüyoruz.">dönüştürüyoruz.</span></h1>
       <p class="hero-sub">Staulab; web yazılım, mobil uygulama, dijital reklam ve medya yönetimini tek ekipte toplar. Tasarımdan yayına, yayından büyümeye kadar aynı masadayız.</p>
       <div class="hero-actions">
         <a href="#iletisim" class="btn btn-primary glass magnetic">Projeni anlat</a>
         <a href="#isler" class="btn glass magnetic">İşlerimizi gör</a>
       </div>
-      <p class="hero-hint">Dünyayı sürükleyerek döndürebilirsin</p>
+      <p class="hero-hint">Haritada imleci gezdir ya da dokunarak sinyal gönder</p>
     </div>
   </section>
 
@@ -102,7 +103,7 @@
       <p>Kendi ürünlerimizi de aynı titizlikle geliştiriyoruz.</p>
     </div>
     <div class="works">
-      <article class="work glass tilt" style="--a:#9BE7FF;--b:#3B5BFF">
+      <article class="work glass tilt" style="--a:#8A63BD;--b:#4D2F6E">
         <div class="work-art" aria-hidden="true"><div class="art-nfc"><span></span><span></span><span></span></div></div>
         <div class="work-meta">
           <h3>Tapzy</h3>
@@ -110,7 +111,7 @@
           <span class="work-kind">Web uygulaması, Marka</span>
         </div>
       </article>
-      <article class="work glass tilt" style="--a:#C3B5FF;--b:#FF7AC6">
+      <article class="work glass tilt" style="--a:#A5A4A4;--b:#4D2F6E">
         <div class="work-art" aria-hidden="true"><div class="art-cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="work-meta">
           <h3>Corentia</h3>
@@ -118,7 +119,7 @@
           <span class="work-kind">Platform, Panel</span>
         </div>
       </article>
-      <article class="work glass tilt" style="--a:#7CF5C8;--b:#2E8BFF">
+      <article class="work glass tilt" style="--a:#4D2F6E;--b:#A5A4A4">
         <div class="work-art" aria-hidden="true"><div class="art-doc"><b>DE</b><b>TR</b></div></div>
         <div class="work-meta">
           <h3>PDF Çevirmen</h3>
@@ -126,7 +127,7 @@
           <span class="work-kind">Web uygulaması</span>
         </div>
       </article>
-      <article class="work glass tilt" style="--a:#FFE58A;--b:#5FD4FF">
+      <article class="work glass tilt" style="--a:#B497E0;--b:#2A2A2A">
         <div class="work-art" aria-hidden="true"><div class="art-island"><span></span></div></div>
         <div class="work-meta">
           <h3>Water Chick</h3>

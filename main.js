@@ -77,142 +77,220 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   navA.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
 
-  /* ---------- Dünya ---------- */
-  const canvas = document.getElementById('globe');
-  const ctx = canvas.getContext('2d');
-  const raw = window.LAND.split(',').map(Number);
-  const D = Math.PI / 180;
-  const toVec = (lat, lon) => [Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D), Math.cos(lat * D) * Math.cos(lon * D)];
-  const pts = [];
-  for (let i = 0; i < raw.length; i += 2) {
-    const lat = raw[i], lon = raw[i + 1];
-    pts.push({ v: toVec(lat, lon), tr: lat > 35.8 && lat < 42.1 && lon > 26 && lon < 44.8 });
-  }
-  const home = [39.93, 32.85]; // Ankara
-  const cities = [[51.5, -0.12], [40.7, -74], [52.5, 13.4], [25.2, 55.3], [35.7, 139.7], [48.85, 2.35], [-23.5, -46.6], [1.35, 103.8], [55.75, 37.6]];
-  const arcs = cities.map((c, i) => ({ a: toVec(...home), b: toVec(...c), t: Math.random(), speed: 0.0025 + (i % 3) * 0.0012 }));
+  /* ---------- DecryptedText (React Bits davranışının düz JS hâli) ---------- */
+  const CHARS = '01{}[]<>/\\#$%&*+=;:!?_ABCDEFXYZabcdefxyz';
+  document.querySelectorAll('.decrypt').forEach(el => {
+    const text = el.dataset.text;
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    const cells = [...text].map(c => {
+      const s = document.createElement('span');
+      s.className = 'ch'; s.textContent = c; s.setAttribute('aria-hidden', 'true');
+      el.appendChild(s);
+      return { s, c };
+    });
+    // Her harfin genişliğini em cinsinden kilitle: karıştırırken satır kaymasın
+    const lock = () => {
+      cells.forEach(o => { o.s.style.width = ''; o.s.textContent = o.c; o.s.classList.remove('enc'); });
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      cells.forEach(o => { o.s.style.width = (o.s.getBoundingClientRect().width / fs) + 'em'; });
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(lock);
+    let timer = null;
+    const run = () => {
+      if (timer || reduce) return;
+      let tick = 0;
+      const scrambleTicks = 8;
+      timer = setInterval(() => {
+        tick++;
+        const revealed = Math.max(0, tick - scrambleTicks);
+        cells.forEach((o, i) => {
+          if (o.c === ' ' || i < revealed) { o.s.textContent = o.c; o.s.classList.remove('enc'); }
+          else { o.s.textContent = CHARS[Math.random() * CHARS.length | 0]; o.s.classList.add('enc'); }
+        });
+        if (revealed >= cells.length) { clearInterval(timer); timer = null; }
+      }, 45);
+    };
+    el.addEventListener('pointerenter', run);
+    el.addEventListener('click', run);
+    setTimeout(run, 1400); // giriş animasyonundan sonra bir kez göster
+  });
 
-  let W, H, R, dpr;
-  const resize = () => {
+  /* ---------- Circuit Flash harita ---------- */
+  const hero = document.querySelector('.hero');
+  const canvas = document.getElementById('map');
+  const ctx = canvas.getContext('2d');
+  const M = window.MAP;
+  const bits = new Uint8Array(M.cols * M.rows);
+  for (let i = 0; i < M.hex.length; i++) {
+    const v = parseInt(M.hex[i], 16);
+    for (let b = 0; b < 4; b++) { const k = i * 4 + b; if (k < bits.length) bits[k] = (v >> (3 - b)) & 1; }
+  }
+  const isLand = (lat, lon) => {
+    const r = Math.round((M.lat0 - lat) / M.step), c = Math.round((lon + 180) / M.step);
+    if (r < 0 || r >= M.rows) return false;
+    return bits[r * M.cols + ((c % M.cols) + M.cols) % M.cols] === 1;
+  };
+  const CITIES = [
+    ['Ankara', 39.93, 32.85], ['Londra', 51.5, -0.12], ['Berlin', 52.52, 13.4],
+    ['Paris', 48.85, 2.35], ['Madrid', 40.42, -3.7], ['Roma', 41.9, 12.5], ['Moskova', 55.75, 37.6],
+    ['Bakü', 40.4, 49.87], ['Dubai', 25.2, 55.27], ['Riyad', 24.7, 46.7], ['Kahire', 30.04, 31.24],
+    ['Lagos', 6.5, 3.4], ['New York', 40.7, -74], ['Toronto', 43.65, -79.38], ['Mumbai', 19.07, 72.88],
+    ['Nairobi', -1.29, 36.82], ['São Paulo', -23.55, -46.63]
+  ];
+
+  let W, H, cell, scale, ox, oy, cols, rows, land = [], energy, dpr;
+  const project = (lat, lon) => [ox + lon * scale, oy - lat * scale];
+  const layout = () => {
     dpr = Math.min(devicePixelRatio || 1, 2);
-    const r = canvas.getBoundingClientRect();
-    W = r.width; H = r.height;
+    W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.min(W, H) * 0.4;
-  };
-  resize();
-  addEventListener('resize', resize);
-
-  let yaw = -0.6, pitch = 0.35, vYaw = reduce ? 0 : 0.0018, tPitch = 0.35;
-  let dragging = false, lastX = 0, lastY = 0, hover = null;
-
-  canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointerup', () => { dragging = false; });
-  canvas.addEventListener('pointercancel', () => { dragging = false; });
-  canvas.addEventListener('pointermove', e => {
-    const r = canvas.getBoundingClientRect();
-    hover = { x: e.clientX - r.left, y: e.clientY - r.top };
-    if (dragging) {
-      vYaw = (e.clientX - lastX) * 0.004;
-      tPitch = Math.max(-1, Math.min(1, tPitch + (e.clientY - lastY) * 0.004));
-      lastX = e.clientX; lastY = e.clientY;
+    const mobile = W < 760;
+    cell = mobile ? 7 : 9;
+    scale = Math.max(W / 360, H / 128);               // haritayı kaplayacak ölçek (px / derece)
+    const focusLon = 32, focusX = mobile ? W * 0.5 : W * 0.7;
+    ox = focusX - focusLon * scale;
+    oy = (mobile ? H * 0.36 : H * 0.5) + 30 * scale;  // 30°K enlemi ekranın odak hizasına
+    cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
+    land = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * cell + cell / 2, y = r * cell + cell / 2;
+      const lon = (x - ox) / scale, lat = (oy - y) / scale;
+      if (lat < 82 && lat > -58 && isLand(lat, ((lon + 540) % 360) - 180)) land.push(r * cols + c);
     }
-  });
-  canvas.addEventListener('pointerleave', () => { hover = null; });
+    energy = new Float32Array(cols * rows);
+  };
+  layout();
+  addEventListener('resize', layout);
 
-  // Tüm sayfadaki imleç dünyayı hafifçe eğer
-  const proj = (v, cy, sy, cp, sp) => {
-    const x = v[0] * cy + v[2] * sy, z0 = -v[0] * sy + v[2] * cy;
-    const y = v[1] * cp - z0 * sp, z = v[1] * sp + z0 * cp;
-    return [W / 2 + x * R, H / 2 - y * R, z];
-  };
-  const slerp = (a, b, t) => {
-    const d = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), s = Math.sin(d);
-    const k1 = Math.sin((1 - t) * d) / s, k2 = Math.sin(t * d) / s;
-    const lift = 1 + Math.sin(t * Math.PI) * d * 0.14;
-    return [(a[0] * k1 + b[0] * k2) * lift, (a[1] * k1 + b[1] * k2) * lift, (a[2] * k1 + b[2] * k2) * lift];
-  };
+  const pos = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
+  let pointerIn = false;
+  const home = () => project(39.93, 32.85);
+  [pos.x, pos.y] = home(); aim.x = pos.x; aim.y = pos.y;
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    aim.x = e.clientX - r.left; aim.y = e.clientY - r.top; pointerIn = true;
+  });
+  hero.addEventListener('pointerleave', () => { pointerIn = false; });
+  const ripples = [];
+  hero.addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button')) return;
+    const r = hero.getBoundingClientRect();
+    ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t0: performance.now() });
+  });
 
   let visible = true;
-  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(canvas);
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(hero);
+  const pad3 = n => String(Math.max(0, Math.round(n))).padStart(3, '0');
+  const label = (txt, x, y, strong) => {
+    ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
+    const w = ctx.measureText(txt).width + 12;
+    ctx.fillStyle = 'rgba(24,24,24,.75)'; ctx.fillRect(x, y - 15, w, 20);
+    ctx.strokeStyle = strong ? 'rgba(180,151,224,.9)' : 'rgba(165,164,164,.55)'; ctx.lineWidth = 1;
+    ctx.strokeRect(x + .5, y - 14.5, w - 1, 19);
+    ctx.fillStyle = strong ? '#F4F3F6' : 'rgba(220,219,222,.9)';
+    ctx.fillText(txt, x + 6, y - 1);
+    return w;
+  };
 
-  const frame = () => {
+  const frame = now => {
     requestAnimationFrame(frame);
     if (!visible) return;
-    if (!dragging) vYaw += ((reduce ? 0 : 0.0018) - vYaw) * 0.03;
-    yaw += vYaw;
-    const mouseTilt = finePointer && !reduce ? ((my / innerHeight) - 0.5) * 0.35 : 0;
-    const mouseYaw = finePointer && !reduce ? ((mx / innerWidth) - 0.5) * 0.25 : 0;
-    pitch += (tPitch + mouseTilt - pitch) * 0.06;
-    const cy = Math.cos(yaw + mouseYaw), sy = Math.sin(yaw + mouseYaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    // Hedef: imleci yumuşakça takip eder; imleç yoksa Ankara çevresinde gezinir
+    if (!pointerIn) {
+      const [hx, hy] = home();
+      aim.x = hx + Math.cos(now / 2600) * 40; aim.y = hy + Math.sin(now / 1900) * 26;
+    }
+    const k = reduce ? 1 : 0.14;
+    pos.x += (aim.x - pos.x) * k; pos.y += (aim.y - pos.y) * k;
+
+    // Rastgele devre çakmaları (yatay kısa şeritler)
+    if (!reduce) {
+      for (let n = 0; n < 10; n++) {
+        const i = land[Math.random() * land.length | 0];
+        const len = 1 + (Math.random() * 5 | 0);
+        for (let j = 0; j < len; j++) if (i + j < energy.length) energy[i + j] = Math.max(energy[i + j], 1 - j * 0.12);
+      }
+    }
+    // Tıklama dalgası
+    for (let q = ripples.length - 1; q >= 0; q--) {
+      const rp = ripples[q], p = (now - rp.t0) / 900;
+      if (p >= 1) { ripples.splice(q, 1); continue; }
+      rp.r = 8 + p * 230; rp.a = 1 - p;
+    }
 
     ctx.clearRect(0, 0, W, H);
+    // Arka ızgara
+    ctx.strokeStyle = 'rgba(165,164,164,.05)'; ctx.lineWidth = 1;
+    const g = cell * 12;
+    ctx.beginPath();
+    for (let x = 0; x < W; x += g) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); }
+    for (let y = 0; y < H; y += g) { ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); }
+    ctx.stroke();
 
-    // Atmosfer
-    const g = ctx.createRadialGradient(W / 2, H / 2, R * 0.85, W / 2, H / 2, R * 1.24);
-    g.addColorStop(0, 'rgba(120,170,255,0.16)'); g.addColorStop(1, 'rgba(120,170,255,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H / 2, R * 1.24, 0, 7); ctx.fill();
-    const body = ctx.createRadialGradient(W / 2 - R * .35, H / 2 - R * .4, R * .1, W / 2, H / 2, R);
-    body.addColorStop(0, 'rgba(40,60,130,0.55)'); body.addColorStop(1, 'rgba(8,12,32,0.9)');
-    ctx.fillStyle = body; ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(155,231,255,0.25)'; ctx.lineWidth = 1; ctx.stroke();
+    // Nokta matrisi
+    const bw = Math.max(2, cell * 0.42), bh = cell * 0.78, hr = 140;
+    for (const i of land) {
+      const c = i % cols, r = (i / cols) | 0;
+      const x = c * cell + cell / 2, y = r * cell + cell / 2;
+      let e = energy[i]; energy[i] *= 0.93;
+      const d = Math.hypot(x - pos.x, y - pos.y);
+      if (d < hr) e = Math.max(e, (1 - d / hr) * 0.75);
+      for (const rp of ripples) {
+        const dd = Math.abs(Math.hypot(x - rp.x, y - rp.y) - rp.r);
+        if (dd < 14) e = Math.max(e, (1 - dd / 14) * rp.a);
+      }
+      if (e > 0.55) ctx.fillStyle = `rgba(244,243,246,${0.35 + e * 0.6})`;
+      else if (e > 0.12) ctx.fillStyle = `rgba(180,151,224,${0.3 + e})`;
+      else ctx.fillStyle = 'rgba(165,164,164,.2)';
+      ctx.fillRect(x - bw / 2, y - bh / 2, bw, bh);
+    }
+    // Tıklama halkası çerçevesi
+    for (const rp of ripples) {
+      ctx.strokeStyle = `rgba(180,151,224,${rp.a * 0.8})`;
+      const s = rp.r * 0.5;
+      ctx.strokeRect(rp.x - s, rp.y - s, s * 2, s * 2);
+    }
 
-    // Noktalar
-    const hr = R * 0.32;
+    // İzlenen noktalar, ışınlar ve koordinatlar
+    const pts = CITIES.map(([n, la, lo]) => { const [x, y] = project(la, lo); return { n, x, y }; })
+      .filter(p => p.x > 10 && p.x < W - 10 && p.y > 70 && p.y < H - 10);
+    ctx.lineWidth = 1;
     for (const p of pts) {
-      const [x, y, z] = proj(p.v, cy, sy, cp, sp);
-      if (z < -0.05) continue;
-      let s = 0.6 + z * 1.1, a = 0.18 + z * 0.62;
-      let col = p.tr ? '195,181,255' : '155,231,255';
-      if (hover) {
-        const dx = x - hover.x, dy = y - hover.y, d = Math.hypot(dx, dy);
-        if (d < hr) {
-          const k = 1 - d / hr;
-          s += k * 2.2; a = Math.min(1, a + k * 0.7);
-          if (k > 0.45) col = '255,255,255';
-        }
-      }
-      if (p.tr) { s += 0.6; a = Math.min(1, a + 0.25); }
-      ctx.fillStyle = `rgba(${col},${a})`;
-      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      ctx.strokeStyle = 'rgba(165,164,164,.32)';
+      ctx.beginPath(); ctx.moveTo(pos.x, pos.y); ctx.lineTo(p.x, p.y); ctx.stroke();
     }
+    let nearest = null, nd = 1e9;
+    pts.forEach(p => { const d = Math.hypot(p.x - pos.x, p.y - pos.y); p.d = d; if (d < nd) { nd = d; nearest = p; } });
+    pts.forEach((p, i) => {
+      const near = p === nearest && nd < 160;
+      const s = near ? 18 : 12;
+      if (near) { ctx.fillStyle = 'rgba(77,47,110,.55)'; ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s); }
+      ctx.strokeStyle = near ? 'rgba(244,243,246,.95)' : 'rgba(220,219,222,.75)';
+      ctx.strokeRect(p.x - s / 2 + .5, p.y - s / 2 + .5, s, s);
+      if (near || (i % 3 === 0 && p.d > 90)) label(`X ${pad3(p.x)} Y ${pad3(p.y)}`, p.x + s / 2 + 6, p.y - s / 2, near);
+    });
+    // Sektör kutuları: hedefin batısı ve doğusu
+    const sector = (list, name) => {
+      if (list.length < 2) return;
+      const xs = list.map(p => p.x), ys = list.map(p => p.y);
+      const x0 = Math.min(...xs) - 16, y0 = Math.min(...ys) - 16, x1 = Math.max(...xs) + 16, y1 = Math.max(...ys) + 16;
+      ctx.strokeStyle = 'rgba(165,164,164,.3)'; ctx.strokeRect(x0 + .5, y0 + .5, x1 - x0, y1 - y0);
+      label(name, x0, y1 + 20, false);
+    };
+    sector(pts.filter(p => p.x < pos.x - 60 && Math.hypot(p.x - pos.x, p.y - pos.y) < 420), 'SEKTÖR B');
+    sector(pts.filter(p => p.x > pos.x + 60 && Math.hypot(p.x - pos.x, p.y - pos.y) < 420), 'SEKTÖR D');
 
-    // Ankara'dan çıkan yaylar
-    for (const arc of arcs) {
-      arc.t += reduce ? 0 : arc.speed;
-      if (arc.t > 1.4) arc.t = 0;
-      const head = Math.min(arc.t, 1), tail = Math.max(0, arc.t - 0.4);
-      ctx.beginPath();
-      let started = false;
-      for (let i = 0; i <= 24; i++) {
-        const t = tail + (head - tail) * (i / 24);
-        const [x, y, z] = proj(slerp(arc.a, arc.b, t), cy, sy, cp, sp);
-        if (z < -0.02) { started = false; continue; }
-        started ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-        started = true;
-      }
-      const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, 'rgba(155,231,255,0.85)'); grad.addColorStop(1, 'rgba(195,181,255,0.85)');
-      ctx.strokeStyle = grad; ctx.lineWidth = 1.4; ctx.stroke();
-      if (arc.t <= 1) {
-        const [x, y, z] = proj(slerp(arc.a, arc.b, head), cy, sy, cp, sp);
-        if (z > 0) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); }
-      }
-    }
-    // Ankara işareti
-    const [hx, hy, hz] = proj(toVec(...home), cy, sy, cp, sp);
-    if (hz > 0) {
-      const pulse = reduce ? 0.5 : (performance.now() / 1400) % 1;
-      ctx.strokeStyle = `rgba(195,181,255,${1 - pulse})`; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(hx, hy, 4 + pulse * 16, 0, 7); ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hx, hy, 3.2, 0, 7); ctx.fill();
-    }
-
-    // Cam küre parlaması
-    const sh = ctx.createRadialGradient(W / 2 - R * .45, H / 2 - R * .55, 0, W / 2 - R * .45, H / 2 - R * .55, R * .9);
-    sh.addColorStop(0, 'rgba(255,255,255,0.13)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, 7); ctx.fill();
+    // Hedef kutusu
+    const tw = 44, th = 26;
+    ctx.fillStyle = 'rgba(77,47,110,.35)'; ctx.fillRect(pos.x - tw / 2, pos.y - th / 2, tw, th);
+    ctx.strokeStyle = '#B497E0'; ctx.lineWidth = 1.2; ctx.strokeRect(pos.x - tw / 2 + .5, pos.y - th / 2 + .5, tw, th);
+    ctx.fillStyle = '#F4F3F6';
+    for (let j = 0; j < 4; j++) ctx.fillRect(pos.x + tw / 2 + 4 + j * 7, pos.y - 3, 4, 6);
+    label('HEDEF', pos.x - tw / 2, pos.y - th / 2 - 6, true);
+    // Sayaç
+    label(`${pts.length} NOKTA İZLENİYOR`, W < 760 ? 16 : W - 190, 100, false);
   };
-  frame();
+  requestAnimationFrame(frame);
 })();

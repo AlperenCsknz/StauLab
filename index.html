@@ -6,10 +6,13 @@
 <title>Staulab — Yazılım, uygulama, reklam ve medya</title>
 <meta name="description" content="Staulab; web yazılım, mobil uygulama geliştirme, dijital reklam ve medya yönetimini tek ekipte toplar.">
 <meta name="theme-color" content="#181818">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..900&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <script type="module" crossorigin src="./assets/index-DpHfpDWL.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BGSzEzLK.css">
 </head>
 <body>
 <!-- Liquid glass kırılma filtresi (Chromium'da etkin) -->
@@ -44,11 +47,11 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero">
-    <canvas id="map" aria-label="İmleci takip eden nokta matrisli dünya haritası" role="img"></canvas>
+    <div id="world-root" class="world"></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-inner">
       <p class="hero-kicker glass"><span class="dot"></span> Ankara'dan dünyaya dijital ürünler</p>
-      <h1 class="hero-title">Fikri ürüne,<br>ürünü markaya<br><span class="decrypt" data-text="dönüştürüyoruz.">dönüştürüyoruz.</span></h1>
+      <h1 class="hero-title">Fikri ürüne,<br>ürünü markaya<br><span id="decrypt-root" class="decrypt">dönüştürüyoruz.</span></h1>
       <p class="hero-sub">Staulab; web yazılım, mobil uygulama, dijital reklam ve medya yönetimini tek ekipte toplar. Tasarımdan yayına, yayından büyümeye kadar aynı masadayız.</p>
       <div class="hero-actions">
         <a href="#iletisim" class="btn btn-primary glass magnetic">Projeni anlat</a>
@@ -217,7 +220,5 @@
   <span>Ankara, Türkiye</span>
 </footer>
 
-<script src="land.js"></script>
-<script src="main.js"></script>
 </body>
 </html>

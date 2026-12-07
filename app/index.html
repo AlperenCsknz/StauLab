@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staulab — Yazılım, uygulama, reklam ve medya</title>
+<meta name="description" content="Staulab; web yazılım, mobil uygulama geliştirme, dijital reklam ve medya yönetimini tek ekipte toplar.">
+<meta name="theme-color" content="#181818">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..900&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Liquid glass kırılma filtresi (Chromium'da etkin) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="cursor-light" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Ana menü">
+    <a href="#top" class="logo" aria-label="Staulab ana sayfa">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B497E0"/><stop offset="1" stop-color="#A5A4A4"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="none" stroke="url(#lgL)" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="url(#lgL)" stroke-width="1.4" opacity=".7"/><circle cx="23" cy="9.5" r="2.4" fill="#F2F2F2"/></svg>
+      <span>staulab</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hizmetler">Hizmetler</a></li>
+      <li><a href="#isler">İşlerimiz</a></li>
+      <li><a href="#neden">Neden biz</a></li>
+      <li><a href="#surec">Süreç</a></li>
+    </ul>
+    <a href="#iletisim" class="btn btn-primary glass nav-cta magnetic">Projeni anlat</a>
+    <button class="menu-btn glass" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç"><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div id="world-root" class="world"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker glass"><span class="dot"></span> Ankara'dan dünyaya dijital ürünler</p>
+      <h1 class="hero-title">Fikri ürüne,<br>ürünü markaya<br><span id="decrypt-root" class="decrypt">dönüştürüyoruz.</span></h1>
+      <p class="hero-sub">Staulab; web yazılım, mobil uygulama, dijital reklam ve medya yönetimini tek ekipte toplar. Tasarımdan yayına, yayından büyümeye kadar aynı masadayız.</p>
+      <div class="hero-actions">
+        <a href="#iletisim" class="btn btn-primary glass magnetic">Projeni anlat</a>
+        <a href="#isler" class="btn glass magnetic">İşlerimizi gör</a>
+      </div>
+      <p class="hero-hint">Haritada imleci gezdir ya da dokunarak sinyal gönder</p>
+    </div>
+  </section>
+
+  <!-- HİZMETLER -->
+  <section class="section" id="hizmetler">
+    <div class="section-head">
+      <h2>Dört disiplin, tek ekip</h2>
+      <p>Yazılımı yazan ekip reklamını da yönetince ürün ile mesaj birbirini tutar.</p>
+    </div>
+    <ul class="services">
+      <li class="service" tabindex="0">
+        <div class="service-row">
+          <h3>Web yazılım</h3>
+          <span class="service-tags">Kurumsal site, E-ticaret, Panel</span>
+        </div>
+        <div class="service-body"><p>Hızlı açılan, arama motorlarında bulunan ve yönetimi kolay web siteleri; özel yönetim panelleri ve web uygulamaları.</p></div>
+      </li>
+      <li class="service" tabindex="0">
+        <div class="service-row">
+          <h3>Uygulama geliştirme</h3>
+          <span class="service-tags">iOS, Android, Web uygulaması</span>
+        </div>
+        <div class="service-body"><p>Fikir aşamasından App Store ve Google Play yayınına kadar mobil uygulama; bildirimler, ödeme ve kullanıcı hesapları dahil.</p></div>
+      </li>
+      <li class="service" tabindex="0">
+        <div class="service-row">
+          <h3>Dijital reklam</h3>
+          <span class="service-tags">Meta, Google, TikTok</span>
+        </div>
+        <div class="service-body"><p>Bütçeyi ölçülebilir sonuca bağlayan kampanya kurulumu, hedefleme, dönüşüm takibi ve aylık raporlama.</p></div>
+      </li>
+      <li class="service" tabindex="0">
+        <div class="service-row">
+          <h3>Medya yönetimi</h3>
+          <span class="service-tags">İçerik, Reels, Topluluk</span>
+        </div>
+        <div class="service-body"><p>Marka diline uygun içerik planı, kısa video üretimi ve sosyal medya hesaplarının düzenli yönetimi.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- İŞLER -->
+  <section class="section" id="isler">
+    <div class="section-head">
+      <h2>Yaptığımız işler</h2>
+      <p>Kendi ürünlerimizi de aynı titizlikle geliştiriyoruz.</p>
+    </div>
+    <div class="works">
+      <article class="work glass tilt" style="--a:#8A63BD;--b:#4D2F6E">
+        <div class="work-art" aria-hidden="true"><div class="art-nfc"><span></span><span></span><span></span></div></div>
+        <div class="work-meta">
+          <h3>Tapzy</h3>
+          <p>Kafe ve restoranlar için NFC menü, masadan sipariş ve ödeme sistemi.</p>
+          <span class="work-kind">Web uygulaması, Marka</span>
+        </div>
+      </article>
+      <article class="work glass tilt" style="--a:#A5A4A4;--b:#4D2F6E">
+        <div class="work-art" aria-hidden="true"><div class="art-cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="work-meta">
+          <h3>Corentia</h3>
+          <p>Eğitmenlerle seans ve randevu planlanan online akademi; abonelik ve yönetim paneli.</p>
+          <span class="work-kind">Platform, Panel</span>
+        </div>
+      </article>
+      <article class="work glass tilt" style="--a:#4D2F6E;--b:#A5A4A4">
+        <div class="work-art" aria-hidden="true"><div class="art-doc"><b>DE</b><b>TR</b></div></div>
+        <div class="work-meta">
+          <h3>PDF Çevirmen</h3>
+          <p>Almanca ve Türkçe PDF belgelerini düzenini koruyarak çeviren web uygulaması.</p>
+          <span class="work-kind">Web uygulaması</span>
+        </div>
+      </article>
+      <article class="work glass tilt" style="--a:#B497E0;--b:#2A2A2A">
+        <div class="work-art" aria-hidden="true"><div class="art-island"><span></span></div></div>
+        <div class="work-meta">
+          <h3>Water Chick</h3>
+          <p>Dynamic Island destekli, civciv karakterli iOS su içme hatırlatıcısı.</p>
+          <span class="work-kind">iOS uygulaması</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NEDEN BİZ -->
+  <section class="section why" id="neden">
+    <div class="why-lead">
+      <h2>Önce sorunu çözeriz, sonra teknolojiyi seçeriz.</h2>
+      <p>Her işe "bu işletmenin neye ihtiyacı var" sorusuyla başlıyoruz. Gerekmeyen özelliği yazmıyor, ölçemediğimiz reklama bütçe ayırmıyoruz.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item glass">
+        <h3>Tek muhatap</h3>
+        <p>Yazılım, reklam ve içerik için üç ayrı ajansla uğraşmazsınız. Tek ekip, tek takvim.</p>
+      </div>
+      <div class="why-item glass">
+        <h3>Ölçülen sonuç</h3>
+        <p>Her kampanya ve her sayfa için baştan bir hedef koyar, aylık raporla takip ederiz.</p>
+      </div>
+      <div class="why-item glass">
+        <h3>Size ait kod</h3>
+        <p>Kaynak kodu, alan adı ve reklam hesapları sizin adınıza açılır. Bize bağımlı kalmazsınız.</p>
+      </div>
+      <div class="why-item glass">
+        <h3>Hızlı ilk sürüm</h3>
+        <p>Önce çalışan küçük bir sürüm yayınlar, gerçek kullanıcı verisiyle büyütürüz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEKNOLOJİLER -->
+  <section class="section tech" aria-labelledby="techTitle">
+    <div class="section-head">
+      <h2 id="techTitle">Kullandığımız teknolojiler</h2>
+      <p>Projeye göre seçilen, kendini kanıtlamış araçlar.</p>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="chip glass">React</span><span class="chip glass">Next.js</span><span class="chip glass">Swift</span><span class="chip glass">SwiftUI</span><span class="chip glass">Flutter</span><span class="chip glass">Node.js</span><span class="chip glass">Supabase</span><span class="chip glass">Python</span><span class="chip glass">Figma</span><span class="chip glass">Tailwind</span>
+        <span class="chip glass">React</span><span class="chip glass">Next.js</span><span class="chip glass">Swift</span><span class="chip glass">SwiftUI</span><span class="chip glass">Flutter</span><span class="chip glass">Node.js</span><span class="chip glass">Supabase</span><span class="chip glass">Python</span><span class="chip glass">Figma</span><span class="chip glass">Tailwind</span>
+      </div>
+    </div>
+    <div class="marquee reverse" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="chip glass">Meta Ads</span><span class="chip glass">Google Ads</span><span class="chip glass">TikTok Ads</span><span class="chip glass">GA4</span><span class="chip glass">Search Console</span><span class="chip glass">CapCut</span><span class="chip glass">After Effects</span><span class="chip glass">Remotion</span><span class="chip glass">NFC</span>
+        <span class="chip glass">Meta Ads</span><span class="chip glass">Google Ads</span><span class="chip glass">TikTok Ads</span><span class="chip glass">GA4</span><span class="chip glass">Search Console</span><span class="chip glass">CapCut</span><span class="chip glass">After Effects</span><span class="chip glass">Remotion</span><span class="chip glass">NFC</span>
+      </div>
+    </div>
+    <p class="sr-only">React, Next.js, Swift, SwiftUI, Flutter, Node.js, Supabase, Python, Figma, Tailwind, Meta Ads, Google Ads, TikTok Ads, GA4, Search Console, CapCut, After Effects, Remotion ve NFC.</p>
+  </section>
+
+  <!-- SÜREÇ -->
+  <section class="section" id="surec">
+    <div class="section-head">
+      <h2>Nasıl çalışıyoruz</h2>
+      <p>İlk görüşmeden yayına dört adım.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="step-n">1</span><h3>Dinleriz</h3><p>Ücretsiz ön görüşmede işinizi, hedefinizi ve bütçenizi konuşuruz.</p></li>
+      <li class="step"><span class="step-n">2</span><h3>Planlarız</h3><p>Kapsam, takvim ve fiyatı yazılı bir teklifle netleştiririz.</p></li>
+      <li class="step"><span class="step-n">3</span><h3>Üretiriz</h3><p>Haftalık önizlemelerle tasarlar, geliştirir ve test ederiz.</p></li>
+      <li class="step"><span class="step-n">4</span><h3>Büyütürüz</h3><p>Yayından sonra reklam, içerik ve bakımla yanınızda kalırız.</p></li>
+    </ol>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section class="section contact" id="iletisim">
+    <div class="contact-card glass">
+      <h2>Aklındaki projeyi konuşalım.</h2>
+      <p>Birkaç cümleyle anlatman yeterli. İki iş günü içinde dönüş yaparız.</p>
+      <div class="hero-actions">
+        <a href="mailto:merhaba@staulab.com?subject=Proje%20talebi" class="btn btn-primary glass magnetic">E-posta gönder</a>
+        <a href="https://github.com/AlperenCsknz" class="btn glass magnetic" target="_blank" rel="noopener">GitHub'da incele</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© <span id="yr"></span> Staulab</span>
+  <span>Ankara, Türkiye</span>
+</footer>
+
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

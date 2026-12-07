@@ -94,7 +94,8 @@ body.has-pointer .cursor-light{opacity:1}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px clamp(20px,5vw,72px) 80px;overflow:hidden}
-#map{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.world{position:absolute;inset:0}
+.world canvas{display:block;width:100%;height:100%;cursor:crosshair}
 .hero-shade{position:absolute;inset:0;pointer-events:none;z-index:1;
   background:linear-gradient(90deg,rgba(24,24,24,.92) 0%,rgba(24,24,24,.65) 38%,rgba(24,24,24,0) 62%),
              linear-gradient(0deg,var(--bg) 0%,rgba(24,24,24,0) 22%)}
@@ -104,9 +105,12 @@ body.has-pointer .cursor-light{opacity:1}
 .hero-kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 12px var(--ice);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
 .hero-title{font-family:var(--display);font-weight:800;font-size:clamp(2.5rem,6.6vw,5.6rem);line-height:1;letter-spacing:-.04em;color:var(--text)}
-.decrypt{display:inline-block;white-space:nowrap;color:var(--gray);cursor:default;pointer-events:auto}
-.decrypt .ch{display:inline-block;text-align:center}
-.decrypt .enc{color:var(--ice);font-family:var(--mono);font-weight:500;text-shadow:0 0 18px rgba(180,151,224,.6)}
+.decrypt{display:inline-block;color:var(--gray);cursor:default;pointer-events:auto}
+.decrypt .encrypted{text-shadow:0 0 18px rgba(180,151,224,.7)}
+/* DecryptedText bileşeninin kullandığı Tailwind sınıfları (Tailwind kurmadan) */
+.relative{position:relative}.absolute{position:absolute}.inline-block{display:inline-block}
+.invisible{visibility:hidden}.top-0{top:0}.left-1\/2{left:50%}.-translate-x-1\/2{translate:-50% 0}
+.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}
 .hero-sub{margin-top:1.6rem;max-width:34em;color:var(--muted);font-size:1.12rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
 .hero-hint{margin-top:2.5rem;font-size:.85rem;color:rgba(140,151,184,.7)}
@@ -115,7 +119,7 @@ body.has-pointer .cursor-light{opacity:1}
 .hero-inner>*{opacity:0;transform:translateY(18px);animation:rise 1s var(--ease) forwards}
 .hero-inner>*:nth-child(2){animation-delay:.08s}.hero-inner>*:nth-child(3){animation-delay:.18s}
 .hero-inner>*:nth-child(4){animation-delay:.28s}.hero-inner>*:nth-child(5){animation-delay:.5s}
-#map{opacity:0;animation:fade 1.8s .1s var(--ease) forwards}
+.world{opacity:0;animation:fade 1.8s .1s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
 
@@ -250,6 +254,6 @@ body.has-pointer .cursor-light{opacity:1}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .hero-inner>*,#map{opacity:1;transform:none}
+  .hero-inner>*,.world{opacity:1;transform:none}
   .marquee-track{animation:none}
 }

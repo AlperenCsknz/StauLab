@@ -181,6 +181,12 @@ body.has-pointer .cursor-light{opacity:1}
 .art-island{width:220px;height:62px;border-radius:40px;background:#0a0a0a;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;padding:0 16px;transition:width .6s var(--ease)}
 .art-island span{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#B497E0)}
 .work:hover .art-island{width:260px}
+.art-logo{width:min(78%,340px);padding:22px 28px;border-radius:22px;background:rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 #fff,0 18px 40px -12px rgba(0,0,0,.6);transition:transform .6s var(--ease)}
+.art-logo img{display:block;width:100%;height:auto}
+.work:hover .art-logo{transform:scale(1.04) translateY(-4px)}
+.work-link{display:inline-block;margin:1rem 0 0 .6rem;font-size:.85rem;color:var(--ice);text-decoration:underline;text-underline-offset:3px;position:relative;z-index:4}
+.work-link:hover{color:var(--text)}
 
 /* Neden biz */
 .why{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:start}

@@ -181,6 +181,13 @@ body.has-pointer .cursor-light{opacity:1}
 .art-island{width:220px;height:62px;border-radius:40px;background:#0a0a0a;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;padding:0 16px;transition:width .6s var(--ease)}
 .art-island span{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#B497E0)}
 .work:hover .art-island{width:260px}
+.art-fdr{display:flex;align-items:center;gap:18px}
+.art-fdr .lotus{transform-origin:center;transition:transform 1.2s var(--ease)}
+.work:hover .art-fdr .lotus{transform:rotate(30deg)}
+.fdr-word{font-size:1.7rem;color:#F4F3F6;letter-spacing:.02em}
+.fdr-word b{font-family:var(--body);font-weight:600}
+.fdr-word i{font-family:Georgia,"Times New Roman",serif;font-style:normal;font-weight:400}
+@media (min-width:901px){.work:last-child:nth-child(odd){grid-column:1/-1}}
 .art-logo{width:min(78%,340px);padding:22px 28px;border-radius:22px;background:rgba(255,255,255,.92);
   box-shadow:inset 0 1px 0 #fff,0 18px 40px -12px rgba(0,0,0,.6);transition:transform .6s var(--ease)}
 .art-logo img{display:block;width:100%;height:auto}
